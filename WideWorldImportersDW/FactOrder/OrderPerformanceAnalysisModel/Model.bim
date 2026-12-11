@@ -1,0 +1,217 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "da-DK",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;WideWorldImportersDW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost",
+            "database": "WideWorldImportersDW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "OrderMart vDimensionDate",
+        "columns": [
+          {
+            "name": "OrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDate"
+          },
+          {
+            "name": "CalendarYear",
+            "dataType": "int64",
+            "sourceColumn": "CalendarYear"
+          },
+          {
+            "name": "CalendarMonthNumber",
+            "dataType": "int64",
+            "sourceColumn": "CalendarMonthNumber"
+          },
+          {
+            "name": "CalendarMonthLabel",
+            "dataType": "string",
+            "sourceColumn": "CalendarMonthLabel",
+            "sortByColumn": "YearMonthSort"
+          },
+          {
+            "type": "calculated",
+            "name": "YearMonthSort",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "expression": "[CalendarYear] * 100 + [CalendarMonthNumber]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    OrderMart_vDimensionDate = Source{[Schema=\"OrderMart\",Item=\"vDimensionDate\"]}[Data]",
+                "in",
+                "    OrderMart_vDimensionDate"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "OrderDateHierarchy",
+            "levels": [
+              {
+                "name": "CalendarYear",
+                "ordinal": 0,
+                "column": "CalendarYear"
+              },
+              {
+                "name": "CalendarMonthLabel",
+                "ordinal": 1,
+                "column": "CalendarMonthLabel"
+              },
+              {
+                "name": "OrderDate",
+                "ordinal": 2,
+                "column": "OrderDate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "OrderMart vDimensionStockItem",
+        "columns": [
+          {
+            "name": "StockItemKey",
+            "dataType": "int64",
+            "sourceColumn": "StockItemKey"
+          },
+          {
+            "name": "StockItem",
+            "dataType": "string",
+            "sourceColumn": "StockItem"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    OrderMart_vDimensionStockItem = Source{[Schema=\"OrderMart\",Item=\"vDimensionStockItem\"]}[Data]",
+                "in",
+                "    OrderMart_vDimensionStockItem"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "OrderMart vFactOrder",
+        "columns": [
+          {
+            "name": "OrderKey",
+            "dataType": "int64",
+            "sourceColumn": "OrderKey"
+          },
+          {
+            "name": "WWIOrderID",
+            "dataType": "int64",
+            "sourceColumn": "WWIOrderID"
+          },
+          {
+            "name": "StockItemKey",
+            "dataType": "int64",
+            "sourceColumn": "StockItemKey"
+          },
+          {
+            "name": "OrderDateKey",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDateKey"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    OrderMart_vFactOrder = Source{[Schema=\"OrderMart\",Item=\"vFactOrder\"]}[Data]",
+                "in",
+                "    OrderMart_vFactOrder"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Orders",
+            "expression": " DISTINCTCOUNT('OrderMart vFactOrder'[WWIOrderID])"
+          },
+          {
+            "name": "Total Quantity",
+            "expression": " SUM('OrderMart vFactOrder'[Quantity])"
+          },
+          {
+            "name": "Order Lines",
+            "expression": "COUNTROWS('OrderMart vFactOrder')"
+          },
+          {
+            "name": "Average Order Lines",
+            "expression": " DIVIDE([Order Lines], [Total Orders])"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "01348997-b1a5-4da3-ae0d-1a9bea129906",
+        "fromTable": "OrderMart vFactOrder",
+        "fromColumn": "StockItemKey",
+        "toTable": "OrderMart vDimensionStockItem",
+        "toColumn": "StockItemKey"
+      },
+      {
+        "name": "6b5560f9-4719-40f6-b309-3ff93f1de1c6",
+        "fromTable": "OrderMart vFactOrder",
+        "fromColumn": "OrderDateKey",
+        "toTable": "OrderMart vDimensionDate",
+        "toColumn": "OrderDate"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
