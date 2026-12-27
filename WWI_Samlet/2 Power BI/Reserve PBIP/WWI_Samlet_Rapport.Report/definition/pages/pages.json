@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "97458480a9e30f46780a",
+    "financial_overview",
+    "customer_analysis",
+    "supplier_outstanding",
+    "09ea8520a1e87d86e5d1",
+    "046775568f251bd56274"
+  ],
+  "activePageName": "97458480a9e30f46780a"
+}

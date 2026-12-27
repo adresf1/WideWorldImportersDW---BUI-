@@ -1,0 +1,300 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "01c9847046527c3433fb",
+  "position": {
+    "x": 1420.7805372529144,
+    "y": 0,
+    "z": 6000,
+    "height": 420,
+    "width": 489,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimStockItem"
+                        }
+                      },
+                      "Hierarchy": "Stock Item Hierarchy"
+                    }
+                  },
+                  "Level": "StorageType"
+                }
+              },
+              "queryRef": "DimStockItem.Stock Item Hierarchy.StorageType",
+              "nativeQueryRef": "Stock Item Hierarchy StorageType",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimStockItem"
+                        }
+                      },
+                      "Hierarchy": "Stock Item Hierarchy"
+                    }
+                  },
+                  "Level": "PriceBrand"
+                }
+              },
+              "queryRef": "DimStockItem.Stock Item Hierarchy.PriceBrand",
+              "nativeQueryRef": "Stock Item Hierarchy PriceBrand",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimStockItem"
+                        }
+                      },
+                      "Hierarchy": "Stock Item Hierarchy"
+                    }
+                  },
+                  "Level": "Stock Item"
+                }
+              },
+              "queryRef": "DimStockItem.Stock Item Hierarchy.Stock Item",
+              "nativeQueryRef": "StockItem",
+              "active": false,
+              "displayName": "StockItem"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStockHolding"
+                    }
+                  },
+                  "Property": "Total Quantity On Hand"
+                }
+              },
+              "queryRef": "FactStockHolding.Total Quantity On Hand",
+              "nativeQueryRef": "Total Quantity On Hand"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStockHolding"
+                    }
+                  },
+                  "Property": "Items Needing Reorder"
+                }
+              },
+              "queryRef": "FactStockHolding.Items Needing Reorder",
+              "nativeQueryRef": "Items Needing Reorder"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8a6faed19f27194c9500",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimStockItem"
+                  }
+                },
+                "Hierarchy": "Stock Item Hierarchy"
+              }
+            },
+            "Level": "PriceBrand"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "DimStockItem",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "s"
+                          }
+                        },
+                        "Property": "PriceBrand"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'High'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              },
+              "Annotations": {
+                "filterExpressionMetadata": {
+                  "expressions": [
+                    {
+                      "HierarchyLevel": {
+                        "Expression": {
+                          "Hierarchy": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "DimStockItem"
+                              }
+                            },
+                            "Hierarchy": "Stock Item Hierarchy"
+                          }
+                        },
+                        "Level": "PriceBrand"
+                      }
+                    }
+                  ],
+                  "decomposedIdentities": {
+                    "values": [
+                      [
+                        {
+                          "0": [
+                            {
+                              "Literal": {
+                                "Value": "'High'"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    ],
+                    "columns": [
+                      {
+                        "value": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "DimStockItem"
+                              }
+                            },
+                            "Property": "PriceBrand"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "valueMap": [
+                    {
+                      "0": "High"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "683927ed7a08d4ab5468",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimStockItem"
+                  }
+                },
+                "Hierarchy": "Stock Item Hierarchy"
+              }
+            },
+            "Level": "StorageType"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e36ad5ff0b1ba673b8d0",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimStockItem"
+                  }
+                },
+                "Hierarchy": "Stock Item Hierarchy"
+              }
+            },
+            "Level": "Stock Item"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a8fd37df0754e564abdc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactStockHolding"
+              }
+            },
+            "Property": "Total Quantity On Hand"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "47ebc77c9bb5ac885a06",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactStockHolding"
+              }
+            },
+            "Property": "Items Needing Reorder"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

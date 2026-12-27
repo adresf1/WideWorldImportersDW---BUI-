@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "WWI_Samlet_Rapport"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7e989929-8095-5962-80b9-4fd06c60746b"
+  }
+}
