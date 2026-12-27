@@ -1,8 +1,9 @@
 ﻿/* ============================================================
-   BUI Project 2026 - alle views til de fire Tabular-modeller
+   BUI Project 2026 - de 12 views til WWI_SamletModel
    Køres i SSMS på den SQL Server (Database Engine), hvor
    databasen WideWorldImportersDW ligger. Tryk F5.
    Kan køres igen: eksisterende views med samme navn overskrives.
+   De 5 views, som kun de separate modeller bruger, fjernes (afsnit 5).
    Tabeller og data ændres ikke.
    ============================================================ */
 USE WideWorldImportersDW;
@@ -18,7 +19,7 @@ IF SCHEMA_ID(N'OrderMart') IS NULL EXEC(N'CREATE SCHEMA OrderMart');
 GO
 
 
-/* ---------- 1. SALES (6 views). Modellen henter dem fra dbo ---------- */
+/* ---------- 1. SALES (4 views). Modellen henter dem fra dbo ---------- */
 
 CREATE OR ALTER VIEW dbo.vw_Sales
 AS
@@ -45,23 +46,6 @@ SELECT
     [Total Chiller Items],
     [Lineage Key]
 FROM Fact.[Sale];
-GO
-
-CREATE OR ALTER VIEW dbo.vw_Customers
-AS
-SELECT
-    [Customer Key],
-    [WWI Customer ID],
-    [Customer],
-    [Bill To Customer],
-    [Category],
-    [Buying Group],
-    [Primary Contact],
-    [Postal Code],
-    [Valid From],
-    [Valid To],
-    [Lineage Key]
-FROM Dimension.[Customer];
 GO
 
 CREATE OR ALTER VIEW dbo.vw_Stock_item
@@ -106,26 +90,6 @@ SELECT
     [Valid To],
     [Lineage Key]
 FROM Dimension.[City];
-GO
-
-CREATE OR ALTER VIEW dbo.vw_Date
-AS
-SELECT
-    [Date],
-    [Day Number],
-    [Day],
-    [Month],
-    [Short Month],
-    [Calendar Month Number],
-    [Calendar Month Label],
-    [Calendar Year],
-    [Calendar Year Label],
-    [Fiscal Month Number],
-    [Fiscal Month Label],
-    [Fiscal Year],
-    [Fiscal Year Label],
-    [ISO Week Number]
-FROM Dimension.[Date];
 GO
 
 CREATE OR ALTER VIEW dbo.vw_Employes
@@ -235,7 +199,7 @@ FROM Dimension.[Transaction Type];
 GO
 
 
-/* ---------- 3. STOCK HOLDING (2 views) ---------- */
+/* ---------- 3. STOCK HOLDING (1 view) ---------- */
 
 CREATE OR ALTER VIEW StockMart.vFactStockHolding
 AS
@@ -251,31 +215,8 @@ SELECT
 FROM Fact.[Stock Holding];
 GO
 
-CREATE OR ALTER VIEW StockMart.vDimStockItem
-AS
-SELECT
-    [Stock Item Key] AS [StockItemKey],
-    [WWI Stock Item ID] AS [WWIStockItemID],
-    [Stock Item] AS [StockItem],
-    [Color],
-    [Brand],
-    [Size],
-    [Selling Package] AS [SellingPackage],
-    [Buying Package] AS [BuyingPackage],
-    [Quantity Per Outer] AS [QuantityPerOuter],
-    [Lead Time Days] AS [LeadTimeDays],
-    [Is Chiller Stock] AS [IsChillerStock],
-    [Tax Rate] AS [TaxRate],
-    [Unit Price] AS [UnitPrice],
-    [Recommended Retail Price] AS [RecommendedRetailPrice],
-    [Typical Weight Per Unit] AS [TypicalWeightPerUnit],
-    [Valid From] AS [ValidFrom],
-    [Valid To] AS [ValidTo]
-FROM Dimension.[Stock Item];
-GO
 
-
-/* ---------- 4. ORDER (3 views) ---------- */
+/* ---------- 4. ORDER (1 view) ---------- */
 
 CREATE OR ALTER VIEW OrderMart.vFactOrder
 AS
@@ -288,26 +229,18 @@ SELECT
 FROM Fact.[Order];
 GO
 
-CREATE OR ALTER VIEW OrderMart.vDimensionDate
-AS
-SELECT
-    [Date] AS [OrderDate],
-    [Calendar Year] AS [CalendarYear],
-    [Calendar Month Number] AS [CalendarMonthNumber],
-    [Calendar Month Label] AS [CalendarMonthLabel]
-FROM Dimension.[Date];
-GO
 
-CREATE OR ALTER VIEW OrderMart.vDimensionStockItem
-AS
-SELECT
-    [Stock Item Key] AS [StockItemKey],
-    [Stock Item] AS [StockItem]
-FROM Dimension.[Stock Item];
+/* ---------- 5. FJERN de 5 views, den samlede model ikke bruger ---------- */
+
+DROP VIEW IF EXISTS dbo.vw_Customers;
+DROP VIEW IF EXISTS dbo.vw_Date;
+DROP VIEW IF EXISTS StockMart.vDimStockItem;
+DROP VIEW IF EXISTS OrderMart.vDimensionDate;
+DROP VIEW IF EXISTS OrderMart.vDimensionStockItem;
 GO
 
 
-/* ---------- 5. KONTROL: skal vise 17 rækker ---------- */
+/* ---------- 6. KONTROL: skal vise 12 rækker ---------- */
 
 SELECT s.name AS [Schema], v.name AS [View]
 FROM sys.views v JOIN sys.schemas s ON s.schema_id = v.schema_id
