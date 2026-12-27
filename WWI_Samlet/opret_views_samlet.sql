@@ -230,15 +230,6 @@ FROM Fact.[Order];
 GO
 
 
-/* ---------- 5. FJERN de 5 views, den samlede model ikke bruger ---------- */
-
-DROP VIEW IF EXISTS dbo.vw_Customers;
-DROP VIEW IF EXISTS dbo.vw_Date;
-DROP VIEW IF EXISTS StockMart.vDimStockItem;
-DROP VIEW IF EXISTS OrderMart.vDimensionDate;
-DROP VIEW IF EXISTS OrderMart.vDimensionStockItem;
-GO
-
 
 /* ---------- 6. KONTROL: skal vise 12 rækker ---------- */
 
