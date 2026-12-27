@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "367a270192d0535e86d1",
+  "position": {
+    "x": 763.3333333333334,
+    "y": 145,
+    "z": 11000,
+    "height": 106.66666666666667,
+    "width": 328.33333333333337,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textSlicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStockItem"
+                    }
+                  },
+                  "Property": "Stock Item"
+                }
+              },
+              "queryRef": "DimStockItem.Stock Item",
+              "nativeQueryRef": "Stock Item"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

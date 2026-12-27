@@ -1,0 +1,13 @@
+﻿WWI SAMLET - rækkefølge
+
+0. Kør opret_views.sql i SSMS, hvis de 17 views ikke allerede er oprettet.
+1. Åbn "1 Analysis Services\WWI_SamletModel\WWI_SamletModel.slnx" i Visual Studio.
+2. Dobbeltklik på Model.bim. Model > Process > Process All (12 tabeller).
+3. Højreklik på projektet > Deploy. Modellen lægges på localhost som WWI_SamletModel.
+4. Åbn "2 Power BI\WWI_Samlet_Rapport.pbix".
+
+Kan .pbix-filen ikke åbnes: åbn "2 Power BI\Reserve PBIP\WWI_Samlet_Rapport.pbip"
+i Power BI Desktop og gem den som .pbix (Filer > Gem som).
+
+Modellen henter data fra A-WINDOWS\DATABASEINSTANCE. På en anden computer skal
+servernavnet ændres under Data Sources i Visual Studio.

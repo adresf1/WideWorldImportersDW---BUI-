@@ -1,0 +1,1374 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "da-DK",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;WideWorldImportersDW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "A-WINDOWS\\DATABASEINSTANCE",
+            "database": "WideWorldImportersDW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": "a-windows\\databaseinstance;WideWorldImportersDW",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "DimCity",
+        "columns": [
+          {
+            "name": "City Key",
+            "dataType": "int64",
+            "sourceColumn": "City Key"
+          },
+          {
+            "name": "WWI City ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI City ID"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City"
+          },
+          {
+            "name": "State Province",
+            "dataType": "string",
+            "sourceColumn": "State Province"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country"
+          },
+          {
+            "name": "Continent",
+            "dataType": "string",
+            "sourceColumn": "Continent"
+          },
+          {
+            "name": "Sales Territory",
+            "dataType": "string",
+            "sourceColumn": "Sales Territory"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region"
+          },
+          {
+            "name": "Subregion",
+            "dataType": "string",
+            "sourceColumn": "Subregion"
+          },
+          {
+            "name": "Latest Recorded Population",
+            "dataType": "int64",
+            "sourceColumn": "Latest Recorded Population"
+          },
+          {
+            "name": "Valid From",
+            "dataType": "dateTime",
+            "sourceColumn": "Valid From"
+          },
+          {
+            "name": "Valid To",
+            "dataType": "dateTime",
+            "sourceColumn": "Valid To"
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    dbo_vw_Cities = Source{[Schema=\"dbo\",Item=\"vw_Cities\"]}[Data]",
+                "in",
+                "    dbo_vw_Cities"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "geography_hierarchy",
+            "levels": [
+              {
+                "name": "Country",
+                "ordinal": 0,
+                "column": "Country"
+              },
+              {
+                "name": "State Province",
+                "ordinal": 1,
+                "column": "State Province"
+              },
+              {
+                "name": "City",
+                "ordinal": 2,
+                "column": "City"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Customer Key"
+          },
+          {
+            "name": "WWI Customer ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Customer ID"
+          },
+          {
+            "name": "Customer",
+            "dataType": "string",
+            "sourceColumn": "Customer"
+          },
+          {
+            "name": "Bill To Customer",
+            "dataType": "string",
+            "sourceColumn": "Bill To Customer"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category"
+          },
+          {
+            "name": "Buying Group",
+            "dataType": "string",
+            "sourceColumn": "Buying Group"
+          },
+          {
+            "name": "Primary Contact",
+            "dataType": "string",
+            "sourceColumn": "Primary Contact"
+          },
+          {
+            "name": "Postal Code",
+            "dataType": "string",
+            "sourceColumn": "Postal Code"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    TransactionMart_DimCustomer = Source{[Schema=\"TransactionMart\",Item=\"DimCustomer\"]}[Data]",
+                "in",
+                "    TransactionMart_DimCustomer"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "customer_hierarchies",
+            "levels": [
+              {
+                "name": "Category",
+                "ordinal": 0,
+                "column": "Category"
+              },
+              {
+                "name": "Buying Group",
+                "ordinal": 1,
+                "column": "Buying Group"
+              },
+              {
+                "name": "Customer",
+                "ordinal": 2,
+                "column": "Customer"
+              }
+            ]
+          },
+          {
+            "name": "Customer Hierarchy",
+            "levels": [
+              {
+                "name": "Buying Group",
+                "ordinal": 0,
+                "column": "Buying Group"
+              },
+              {
+                "name": "Category",
+                "ordinal": 1,
+                "column": "Category"
+              },
+              {
+                "name": "Customer",
+                "ordinal": 2,
+                "column": "Customer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date"
+          },
+          {
+            "name": "Day Number",
+            "dataType": "int64",
+            "sourceColumn": "Day Number"
+          },
+          {
+            "name": "Day",
+            "dataType": "string",
+            "sourceColumn": "Day"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month"
+          },
+          {
+            "name": "Short Month",
+            "dataType": "string",
+            "sourceColumn": "Short Month"
+          },
+          {
+            "name": "Calendar Month Number",
+            "dataType": "int64",
+            "sourceColumn": "Calendar Month Number"
+          },
+          {
+            "name": "Calendar Month Label",
+            "dataType": "string",
+            "sourceColumn": "Calendar Month Label",
+            "sortByColumn": "YearMonthSort"
+          },
+          {
+            "name": "Calendar Year",
+            "dataType": "int64",
+            "sourceColumn": "Calendar Year"
+          },
+          {
+            "name": "Calendar Year Label",
+            "dataType": "string",
+            "sourceColumn": "Calendar Year Label"
+          },
+          {
+            "name": "Fiscal Month Number",
+            "dataType": "int64",
+            "sourceColumn": "Fiscal Month Number"
+          },
+          {
+            "name": "Fiscal Month Label",
+            "dataType": "string",
+            "sourceColumn": "Fiscal Month Label"
+          },
+          {
+            "name": "Fiscal Year",
+            "dataType": "int64",
+            "sourceColumn": "Fiscal Year"
+          },
+          {
+            "name": "Fiscal Year Label",
+            "dataType": "string",
+            "sourceColumn": "Fiscal Year Label"
+          },
+          {
+            "name": "ISO Week Number",
+            "dataType": "int64",
+            "sourceColumn": "ISO Week Number"
+          },
+          {
+            "type": "calculated",
+            "name": "YearMonthSort",
+            "dataType": "int64",
+            "isDataTypeInferred": true,
+            "expression": "[Calendar Year] * 100 + [Calendar Month Number]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    TransactionMart_DimDate = Source{[Schema=\"TransactionMart\",Item=\"DimDate\"]}[Data]",
+                "in",
+                "    TransactionMart_DimDate"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "levels": [
+              {
+                "name": "Calendar Year",
+                "ordinal": 0,
+                "column": "Calendar Year"
+              },
+              {
+                "name": "Month",
+                "ordinal": 1,
+                "column": "Month"
+              },
+              {
+                "name": "Day",
+                "ordinal": 2,
+                "column": "Day"
+              }
+            ]
+          },
+          {
+            "name": "OrderDateHierarchy",
+            "levels": [
+              {
+                "name": "Calendar Year",
+                "ordinal": 0,
+                "column": "Calendar Year"
+              },
+              {
+                "name": "Calendar Month Label",
+                "ordinal": 1,
+                "column": "Calendar Month Label"
+              },
+              {
+                "name": "Date",
+                "ordinal": 2,
+                "column": "Date"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimEmployee",
+        "columns": [
+          {
+            "name": "Employee Key",
+            "dataType": "int64",
+            "sourceColumn": "Employee Key"
+          },
+          {
+            "name": "WWI Employee ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Employee ID"
+          },
+          {
+            "name": "Employee",
+            "dataType": "string",
+            "sourceColumn": "Employee"
+          },
+          {
+            "name": "Preferred Name",
+            "dataType": "string",
+            "sourceColumn": "Preferred Name"
+          },
+          {
+            "name": "Is Salesperson",
+            "dataType": "boolean",
+            "sourceColumn": "Is Salesperson",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\""
+          },
+          {
+            "name": "Valid From",
+            "dataType": "dateTime",
+            "sourceColumn": "Valid From"
+          },
+          {
+            "name": "Valid To",
+            "dataType": "dateTime",
+            "sourceColumn": "Valid To"
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    dbo_vw_Employes = Source{[Schema=\"dbo\",Item=\"vw_Employes\"]}[Data]",
+                "in",
+                "    dbo_vw_Employes"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimPaymentMethod",
+        "columns": [
+          {
+            "name": "Payment Method Key",
+            "dataType": "int64",
+            "sourceColumn": "Payment Method Key"
+          },
+          {
+            "name": "WWI Payment Method ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Payment Method ID"
+          },
+          {
+            "name": "Payment Method",
+            "dataType": "string",
+            "sourceColumn": "Payment Method"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    TransactionMart_DimPaymentMethod = Source{[Schema=\"TransactionMart\",Item=\"DimPaymentMethod\"]}[Data]",
+                "in",
+                "    TransactionMart_DimPaymentMethod"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimStockItem",
+        "columns": [
+          {
+            "name": "Stock Item Key",
+            "dataType": "int64",
+            "sourceColumn": "Stock Item Key"
+          },
+          {
+            "name": "WWI Stock Item ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Stock Item ID"
+          },
+          {
+            "name": "Stock Item",
+            "dataType": "string",
+            "sourceColumn": "Stock Item"
+          },
+          {
+            "name": "Color",
+            "dataType": "string",
+            "sourceColumn": "Color"
+          },
+          {
+            "name": "Selling Package",
+            "dataType": "string",
+            "sourceColumn": "Selling Package"
+          },
+          {
+            "name": "Buying Package",
+            "dataType": "string",
+            "sourceColumn": "Buying Package"
+          },
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "sourceColumn": "Brand"
+          },
+          {
+            "name": "Size",
+            "dataType": "string",
+            "sourceColumn": "Size"
+          },
+          {
+            "name": "Lead Time Days",
+            "dataType": "int64",
+            "sourceColumn": "Lead Time Days"
+          },
+          {
+            "name": "Quantity Per Outer",
+            "dataType": "int64",
+            "sourceColumn": "Quantity Per Outer"
+          },
+          {
+            "name": "Is Chiller Stock",
+            "dataType": "boolean",
+            "sourceColumn": "Is Chiller Stock",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\""
+          },
+          {
+            "name": "Barcode",
+            "dataType": "string",
+            "sourceColumn": "Barcode"
+          },
+          {
+            "name": "Tax Rate",
+            "dataType": "double",
+            "sourceColumn": "Tax Rate"
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "Unit Price"
+          },
+          {
+            "name": "Recommended Retail Price",
+            "dataType": "double",
+            "sourceColumn": "Recommended Retail Price"
+          },
+          {
+            "name": "Typical Weight Per Unit",
+            "dataType": "double",
+            "sourceColumn": "Typical Weight Per Unit"
+          },
+          {
+            "name": "Valid From",
+            "dataType": "dateTime",
+            "sourceColumn": "Valid From"
+          },
+          {
+            "name": "Valid To",
+            "dataType": "dateTime",
+            "sourceColumn": "Valid To"
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key"
+          },
+          {
+            "type": "calculated",
+            "name": "StorageType",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "    IF ( 'DimStockItem'[Is Chiller Stock], \"Chiller\", \"Dry\" )"
+          },
+          {
+            "type": "calculated",
+            "name": "PriceBrand",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "   SWITCH ( TRUE (), 'DimStockItem'[Unit Price] >= 100, \"High\", 'DimStockItem'[Unit Price] >= 20, \"Medium\", \"Low\" )"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    dbo_vw_Stock_item = Source{[Schema=\"dbo\",Item=\"vw_Stock_item\"]}[Data]",
+                "in",
+                "    dbo_vw_Stock_item"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Stock Item Hierarchy",
+            "levels": [
+              {
+                "name": "StorageType",
+                "ordinal": 0,
+                "column": "StorageType"
+              },
+              {
+                "name": "PriceBrand",
+                "ordinal": 1,
+                "column": "PriceBrand"
+              },
+              {
+                "name": "Stock Item",
+                "ordinal": 2,
+                "column": "Stock Item"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimSupplier",
+        "columns": [
+          {
+            "name": "Supplier Key",
+            "dataType": "int64",
+            "sourceColumn": "Supplier Key"
+          },
+          {
+            "name": "WWI Supplier ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Supplier ID"
+          },
+          {
+            "name": "Supplier",
+            "dataType": "string",
+            "sourceColumn": "Supplier"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category"
+          },
+          {
+            "name": "Primary Contact",
+            "dataType": "string",
+            "sourceColumn": "Primary Contact"
+          },
+          {
+            "name": "Supplier Reference",
+            "dataType": "string",
+            "sourceColumn": "Supplier Reference"
+          },
+          {
+            "name": "Payment Days",
+            "dataType": "int64",
+            "sourceColumn": "Payment Days"
+          },
+          {
+            "name": "Postal Code",
+            "dataType": "string",
+            "sourceColumn": "Postal Code"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    TransactionMart_DimSupplier = Source{[Schema=\"TransactionMart\",Item=\"DimSupplier\"]}[Data]",
+                "in",
+                "    TransactionMart_DimSupplier"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Supplier Hierarchy",
+            "levels": [
+              {
+                "name": "Category",
+                "ordinal": 0,
+                "column": "Category"
+              },
+              {
+                "name": "Supplier",
+                "ordinal": 1,
+                "column": "Supplier"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimTransactionType",
+        "columns": [
+          {
+            "name": "Transaction Type Key",
+            "dataType": "int64",
+            "sourceColumn": "Transaction Type Key"
+          },
+          {
+            "name": "WWI Transaction Type ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Transaction Type ID"
+          },
+          {
+            "name": "Transaction Type",
+            "dataType": "string",
+            "sourceColumn": "Transaction Type"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    TransactionMart_DimTransactionType = Source{[Schema=\"TransactionMart\",Item=\"DimTransactionType\"]}[Data]",
+                "in",
+                "    TransactionMart_DimTransactionType"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactOrder",
+        "columns": [
+          {
+            "name": "OrderKey",
+            "dataType": "int64",
+            "sourceColumn": "OrderKey"
+          },
+          {
+            "name": "WWIOrderID",
+            "dataType": "int64",
+            "sourceColumn": "WWIOrderID"
+          },
+          {
+            "name": "StockItemKey",
+            "dataType": "int64",
+            "sourceColumn": "StockItemKey"
+          },
+          {
+            "name": "OrderDateKey",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDateKey"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    OrderMart_vFactOrder = Source{[Schema=\"OrderMart\",Item=\"vFactOrder\"]}[Data]",
+                "in",
+                "    OrderMart_vFactOrder"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Orders",
+            "expression": " DISTINCTCOUNT('FactOrder'[WWIOrderID])"
+          },
+          {
+            "name": "Total Quantity",
+            "expression": " SUM('FactOrder'[Quantity])"
+          },
+          {
+            "name": "Order Lines",
+            "expression": "COUNTROWS('FactOrder')"
+          },
+          {
+            "name": "Average Order Lines",
+            "expression": " DIVIDE([Order Lines], [Total Orders])"
+          }
+        ]
+      },
+      {
+        "name": "FactSale",
+        "columns": [
+          {
+            "name": "Sale Key",
+            "dataType": "int64",
+            "sourceColumn": "Sale Key"
+          },
+          {
+            "name": "City Key",
+            "dataType": "int64",
+            "sourceColumn": "City Key"
+          },
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Customer Key"
+          },
+          {
+            "name": "Bill To Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Bill To Customer Key"
+          },
+          {
+            "name": "Stock Item Key",
+            "dataType": "int64",
+            "sourceColumn": "Stock Item Key"
+          },
+          {
+            "name": "Invoice Date Key",
+            "dataType": "dateTime",
+            "sourceColumn": "Invoice Date Key",
+            "formatString": "General Date"
+          },
+          {
+            "name": "Delivery Date Key",
+            "dataType": "dateTime",
+            "sourceColumn": "Delivery Date Key"
+          },
+          {
+            "name": "Salesperson Key",
+            "dataType": "int64",
+            "sourceColumn": "Salesperson Key"
+          },
+          {
+            "name": "WWI Invoice ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Invoice ID"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description"
+          },
+          {
+            "name": "Package",
+            "dataType": "string",
+            "sourceColumn": "Package"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity"
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "Unit Price"
+          },
+          {
+            "name": "Tax Rate",
+            "dataType": "double",
+            "sourceColumn": "Tax Rate"
+          },
+          {
+            "name": "Total Excluding Tax",
+            "dataType": "double",
+            "sourceColumn": "Total Excluding Tax"
+          },
+          {
+            "name": "Tax Amount",
+            "dataType": "double",
+            "sourceColumn": "Tax Amount"
+          },
+          {
+            "name": "Profit",
+            "dataType": "double",
+            "sourceColumn": "Profit"
+          },
+          {
+            "name": "Total Including Tax",
+            "dataType": "double",
+            "sourceColumn": "Total Including Tax"
+          },
+          {
+            "name": "Total Dry Items",
+            "dataType": "int64",
+            "sourceColumn": "Total Dry Items"
+          },
+          {
+            "name": "Total Chiller Items",
+            "dataType": "int64",
+            "sourceColumn": "Total Chiller Items"
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    dbo_vw_Sales = Source{[Schema=\"dbo\",Item=\"vw_Sales\"]}[Data]",
+                "in",
+                "    dbo_vw_Sales"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales Excl Tax",
+            "expression": [
+              "",
+              "SUM('FactSale'[Total Excluding Tax])"
+            ]
+          },
+          {
+            "name": "Total Profit",
+            "expression": [
+              "",
+              "SUM('FactSale'[Profit])"
+            ]
+          },
+          {
+            "name": "Number of Sales",
+            "expression": [
+              "",
+              "DISTINCTCOUNT('FactSale'[WWI Invoice ID])"
+            ]
+          },
+          {
+            "name": "Profit Margin",
+            "expression": [
+              "",
+              "DIVIDE([Total Profit], [Total Sales Excl Tax])"
+            ],
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          }
+        ]
+      },
+      {
+        "name": "FactStockHolding",
+        "columns": [
+          {
+            "name": "StockHoldingKey",
+            "dataType": "int64",
+            "sourceColumn": "StockHoldingKey"
+          },
+          {
+            "name": "StockItemKey",
+            "dataType": "int64",
+            "sourceColumn": "StockItemKey"
+          },
+          {
+            "name": "QuantityOnHand",
+            "dataType": "int64",
+            "sourceColumn": "QuantityOnHand"
+          },
+          {
+            "name": "BinLocation",
+            "dataType": "string",
+            "sourceColumn": "BinLocation"
+          },
+          {
+            "name": "LastStocktakeQuantity",
+            "dataType": "int64",
+            "sourceColumn": "LastStocktakeQuantity"
+          },
+          {
+            "name": "LastCostPrice",
+            "dataType": "double",
+            "sourceColumn": "LastCostPrice"
+          },
+          {
+            "name": "ReorderLevel",
+            "dataType": "int64",
+            "sourceColumn": "ReorderLevel"
+          },
+          {
+            "name": "TargetStockLevel",
+            "dataType": "int64",
+            "sourceColumn": "TargetStockLevel"
+          },
+          {
+            "type": "calculated",
+            "name": "NeedsReorder",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "   IF ( 'FactStockHolding'[QuantityOnHand] <= 'FactStockHolding'[ReorderLevel], \"Yes\", \"No\" )"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    StockMart_vFactStockHolding = Source{[Schema=\"StockMart\",Item=\"vFactStockHolding\"]}[Data]",
+                "in",
+                "    StockMart_vFactStockHolding"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Quantity On Hand",
+            "expression": " SUM ( 'FactStockHolding'[QuantityOnHand] )"
+          },
+          {
+            "name": "Total Target Stock Level",
+            "expression": " SUM ( 'FactStockHolding'[TargetStockLevel] )"
+          },
+          {
+            "name": "Stock Value",
+            "expression": " SUMX ( 'FactStockHolding', 'FactStockHolding'[QuantityOnHand] * 'FactStockHolding'[LastCostPrice] )"
+          },
+          {
+            "name": "Items Needing Reorder",
+            "expression": " COUNTROWS ( FILTER ( 'FactStockHolding', 'FactStockHolding'[QuantityOnHand] <= 'FactStockHolding'[ReorderLevel] ) )"
+          },
+          {
+            "name": "Items Out Of Stock",
+            "expression": " COUNTROWS ( FILTER ( 'FactStockHolding', 'FactStockHolding'[QuantityOnHand] <= 0 ) )"
+          },
+          {
+            "name": "Shortage To Target",
+            "expression": " SUMX ( 'FactStockHolding', MAX ( 0, 'FactStockHolding'[TargetStockLevel] - 'FactStockHolding'[QuantityOnHand] ) )"
+          },
+          {
+            "name": "Overstock Quantity",
+            "expression": " SUMX ( 'FactStockHolding', MAX ( 0, 'FactStockHolding'[QuantityOnHand] - 'FactStockHolding'[TargetStockLevel] ) )"
+          },
+          {
+            "name": "Items Overstocked",
+            "expression": " COUNTROWS ( FILTER ( 'FactStockHolding', 'FactStockHolding'[QuantityOnHand] > 'FactStockHolding'[TargetStockLevel] ) )"
+          },
+          {
+            "name": "Margin Per Unit",
+            "expression": " AVERAGEX ( 'FactStockHolding', RELATED ( 'DimStockItem'[Unit Price] ) - 'FactStockHolding'[LastCostPrice] )"
+          },
+          {
+            "name": "Margin %",
+            "expression": " DIVIDE ( [Margin Per Unit], AVERAGEX ( 'FactStockHolding', RELATED ( 'DimStockItem'[Unit Price] ) ) )"
+          },
+          {
+            "name": "High Value Low Stock Items",
+            "expression": " CALCULATE ( [Items Needing Reorder], 'DimStockItem'[PriceBrand] = \"High\" )"
+          },
+          {
+            "name": "Chiller Stock Value",
+            "expression": " CALCULATE ( [Stock Value], 'DimStockItem'[Is Chiller Stock] = TRUE () )"
+          },
+          {
+            "name": "Chiller Share %",
+            "expression": " DIVIDE ( [Chiller Stock Value], [Stock Value] )"
+          }
+        ]
+      },
+      {
+        "name": "FactTransaction",
+        "columns": [
+          {
+            "name": "Transaction Key",
+            "dataType": "int64",
+            "sourceColumn": "Transaction Key"
+          },
+          {
+            "name": "Date Key",
+            "dataType": "dateTime",
+            "sourceColumn": "Date Key"
+          },
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Customer Key"
+          },
+          {
+            "name": "Bill To Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Bill To Customer Key"
+          },
+          {
+            "name": "Supplier Key",
+            "dataType": "int64",
+            "sourceColumn": "Supplier Key"
+          },
+          {
+            "name": "Transaction Type Key",
+            "dataType": "int64",
+            "sourceColumn": "Transaction Type Key"
+          },
+          {
+            "name": "Payment Method Key",
+            "dataType": "int64",
+            "sourceColumn": "Payment Method Key"
+          },
+          {
+            "name": "WWI Customer Transaction ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Customer Transaction ID"
+          },
+          {
+            "name": "WWI Supplier Transaction ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Supplier Transaction ID"
+          },
+          {
+            "name": "WWI Invoice ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Invoice ID"
+          },
+          {
+            "name": "WWI Purchase Order ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Purchase Order ID"
+          },
+          {
+            "name": "Supplier Invoice Number",
+            "dataType": "string",
+            "sourceColumn": "Supplier Invoice Number"
+          },
+          {
+            "name": "Total Excluding Tax",
+            "dataType": "double",
+            "sourceColumn": "Total Excluding Tax"
+          },
+          {
+            "name": "Tax Amount",
+            "dataType": "double",
+            "sourceColumn": "Tax Amount"
+          },
+          {
+            "name": "Total Including Tax",
+            "dataType": "double",
+            "sourceColumn": "Total Including Tax"
+          },
+          {
+            "name": "Outstanding Balance",
+            "dataType": "double",
+            "sourceColumn": "Outstanding Balance"
+          },
+          {
+            "name": "Is Finalized",
+            "dataType": "boolean",
+            "sourceColumn": "Is Finalized"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;WideWorldImportersDW\",",
+                "    TransactionMart_FactTransaction = Source{[Schema=\"TransactionMart\",Item=\"FactTransaction\"]}[Data]",
+                "in",
+                "    TransactionMart_FactTransaction"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Customer Payments",
+            "expression": [
+              "",
+              "    -CALCULATE(",
+              "        SUM('FactTransaction'[Total Including Tax]),",
+              "        'DimTransactionType'[Transaction Type Key] = 3",
+              "    )"
+            ]
+          },
+          {
+            "name": "Customer Outstanding Balance",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    SUM('FactTransaction'[Outstanding Balance]),",
+              "    'DimTransactionType'[Transaction Type Key] = 1,",
+              "    'FactTransaction'[Outstanding Balance] > 0",
+              ")"
+            ]
+          },
+          {
+            "name": "Total Outstanding Balance",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    SUM('FactTransaction'[Outstanding Balance]),",
+              "    'FactTransaction'[Outstanding Balance] > 0",
+              ")"
+            ]
+          },
+          {
+            "name": "Payment Transaction Count",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    COUNTROWS('FactTransaction'),",
+              "    'DimTransactionType'[Transaction Type Key]",
+              "        IN {3, 7}",
+              ")"
+            ]
+          },
+          {
+            "name": "Non-Finalized Customer Transactions",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    COUNTROWS('FactTransaction'),",
+              "    'FactTransaction'[Is Finalized] = FALSE(),",
+              "    'DimTransactionType'[Transaction Type Key]",
+              "        IN {1, 2, 3, 4}",
+              ")"
+            ]
+          },
+          {
+            "name": "Total Supplier Payments",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    SUM('FactTransaction'[Total Including Tax]),",
+              "    'DimTransactionType'[Transaction Type Key] = 7",
+              ") * -1"
+            ]
+          },
+          {
+            "name": "Supplier Outstanding Balance",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    SUM('FactTransaction'[Outstanding Balance]),",
+              "    'DimTransactionType'[Transaction Type Key] = 5,",
+              "    'FactTransaction'[Outstanding Balance] > 0",
+              ")"
+            ]
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e062cd6a-715a-4858-9100-0d18f84ce95e",
+        "fromTable": "FactSale",
+        "fromColumn": "Customer Key",
+        "toTable": "DimCustomer",
+        "toColumn": "Customer Key"
+      },
+      {
+        "name": "fa13a406-1cb6-47de-b6b4-8821d1e4979a",
+        "fromTable": "FactSale",
+        "fromColumn": "City Key",
+        "toTable": "DimCity",
+        "toColumn": "City Key"
+      },
+      {
+        "name": "a8f3f5f7-3808-4469-99c3-2238399764f2",
+        "fromTable": "FactSale",
+        "fromColumn": "Stock Item Key",
+        "toTable": "DimStockItem",
+        "toColumn": "Stock Item Key"
+      },
+      {
+        "name": "b16e92c3-c494-49b0-a687-5615e3041c51",
+        "fromTable": "FactSale",
+        "fromColumn": "Invoice Date Key",
+        "toTable": "DimDate",
+        "toColumn": "Date"
+      },
+      {
+        "name": "0b514e1b-3148-4ff4-ae29-b34f169150df",
+        "fromTable": "FactSale",
+        "fromColumn": "Salesperson Key",
+        "toTable": "DimEmployee",
+        "toColumn": "Employee Key"
+      },
+      {
+        "name": "c0a001d4-153a-42fe-a3a5-44e308dbdc1f",
+        "fromTable": "FactTransaction",
+        "fromColumn": "Customer Key",
+        "toTable": "DimCustomer",
+        "toColumn": "Customer Key"
+      },
+      {
+        "name": "96f79383-36b5-4410-9665-b6fcbbee79e6",
+        "fromTable": "FactTransaction",
+        "fromColumn": "Supplier Key",
+        "toTable": "DimSupplier",
+        "toColumn": "Supplier Key"
+      },
+      {
+        "name": "aeba54d3-cdcf-4a62-9c1e-bf4b3e5d0b1f",
+        "fromTable": "FactTransaction",
+        "fromColumn": "Date Key",
+        "toTable": "DimDate",
+        "toColumn": "Date"
+      },
+      {
+        "name": "0409a1d7-324c-47bb-900f-f2e188b48958",
+        "fromTable": "FactTransaction",
+        "fromColumn": "Payment Method Key",
+        "toTable": "DimPaymentMethod",
+        "toColumn": "Payment Method Key"
+      },
+      {
+        "name": "3c07b83b-880b-4aed-b5f9-f8823179d892",
+        "fromTable": "FactTransaction",
+        "fromColumn": "Transaction Type Key",
+        "toTable": "DimTransactionType",
+        "toColumn": "Transaction Type Key"
+      },
+      {
+        "name": "f572de24-19f4-45ec-b80a-a8b52ece186b",
+        "fromTable": "FactStockHolding",
+        "fromColumn": "StockItemKey",
+        "toTable": "DimStockItem",
+        "toColumn": "Stock Item Key"
+      },
+      {
+        "name": "01348997-b1a5-4da3-ae0d-1a9bea129906",
+        "fromTable": "FactOrder",
+        "fromColumn": "StockItemKey",
+        "toTable": "DimStockItem",
+        "toColumn": "Stock Item Key"
+      },
+      {
+        "name": "6b5560f9-4719-40f6-b309-3ff93f1de1c6",
+        "fromTable": "FactOrder",
+        "fromColumn": "OrderDateKey",
+        "toTable": "DimDate",
+        "toColumn": "Date"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

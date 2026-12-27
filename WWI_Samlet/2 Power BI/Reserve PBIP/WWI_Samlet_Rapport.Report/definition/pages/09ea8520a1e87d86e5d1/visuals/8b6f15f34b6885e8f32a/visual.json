@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "8b6f15f34b6885e8f32a",
+  "position": {
+    "x": 1422,
+    "y": 420,
+    "z": 6001,
+    "height": 555,
+    "width": 488,
+    "tabOrder": 6001
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStockItem"
+                    }
+                  },
+                  "Property": "StorageType"
+                }
+              },
+              "queryRef": "DimStockItem.StorageType",
+              "nativeQueryRef": "StorageType",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactStockHolding"
+                    }
+                  },
+                  "Property": "Stock Value"
+                }
+              },
+              "queryRef": "FactStockHolding.Stock Value",
+              "nativeQueryRef": "Stock Value"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactStockHolding"
+                  }
+                },
+                "Property": "Stock Value"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6a81b8a91d615f56073c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimStockItem"
+              }
+            },
+            "Property": "StorageType"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b0d43c15174b92440cef",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactStockHolding"
+              }
+            },
+            "Property": "Stock Value"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

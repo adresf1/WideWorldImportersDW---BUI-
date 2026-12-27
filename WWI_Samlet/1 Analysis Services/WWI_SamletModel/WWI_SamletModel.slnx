@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Development" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="WWI_SamletModel.smproj" Type="6870e480-7721-4708-bfb8-9ae898aa21b3" Id="78a94cb7-3ab2-51cd-8e74-6721986ad453">
+    <Deploy />
+  </Project>
+</Solution>
